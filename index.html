@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Lección 22 – Sistema Vigesimal Maya | Segundo Básico</title>
+    <meta name="description" content="Guía interactiva sobre el Sistema de Numeración Maya.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --naranja: #db6015;
+            --amarillo: #f7be00;
+            --azul: #244b5a;
+            --rojo: #993921;
+            --white: #fff;
+            --bg: #f4f6f8;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: transparent;
+            color: #333;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            position: relative;
+            background: var(--bg);
+        }
+
+        main {
+            width: 100%;
+            max-width: 960px;
+            max-height: 600px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(36, 75, 90, 0.15);
+            background: linear-gradient(135deg, rgba(36, 75, 90, 0.08) 0%, rgba(247, 190, 0, 0.15) 50%, rgba(219, 96, 21, 0.08) 100%);
+            border: 1px solid rgba(36, 75, 90, 0.1);
+        }
+
+        .slide {
+            display: none;
+            flex-direction: column;
+            padding: 24px 32px;
+            min-height: 560px;
+            max-height: 560px;
+            overflow-y: auto;
+            animation: fadeIn .4s ease;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--azul);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            margin-bottom: 8px;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--amarillo);
+            color: var(--azul);
+            border: none;
+            font-size: 1.8rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+            transition: all .2s;
+            font-weight: 800;
+        }
+
+        .nav-btn:hover {
+            background: var(--naranja);
+            color: var(--white);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-btn:disabled {
+            opacity: .3;
+            cursor: not-allowed;
+            transform: translateY(-50%);
+        }
+
+        #prev {
+            left: 8px;
+        }
+
+        #next {
+            right: 8px;
+        }
+
+        .step-box {
+            background: var(--white);
+            border-left: 5px solid var(--azul);
+            padding: 12px 16px;
+            border-radius: 0 12px 12px 0;
+            margin: 8px 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .concept-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            border-top: 4px solid var(--naranja);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .06);
+            transition: transform .2s;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .concepts-grid {
+            display: grid;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        .math-expr {
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px dashed rgba(36, 75, 90, .3);
+            padding: 12px 18px;
+            border-radius: 10px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            color: var(--azul);
+            margin: 8px 0;
+            font-size: 1.4rem;
+        }
+
+        .center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            flex: 1;
+            padding-top: 20px;
+        }
+
+        .portada .center {
+            justify-content: center;
+            padding-top: 0;
+        }
+
+        .btn-i {
+            background: var(--azul);
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .btn-i:hover {
+            background: var(--naranja);
+        }
+
+        /* SISTEMA MAYA CSS */
+        .m-num {
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            gap: 5px;
+            background: transparent;
+            border: none;
+            width: fit-content;
+            margin: 0 auto;
+        }
+
+        .m-num-inline {
+            background: transparent;
+            border: none;
+            padding: 0;
+            margin: 0;
+            gap: 8px;
+            display: inline-flex;
+            vertical-align: middle;
+        }
+
+        .m-lvl {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 5px;
+            border: 2px dashed rgba(36, 75, 90, 0.4);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.5);
+            width: 90px;
+            height: 90px;
+        }
+
+        /* Reverse column changes order conceptually */
+
+        .m-lvl[data-val="0"] {
+            color: var(--rojo);
+        }
+
+        .svg-cero {
+            width: 65px;
+            height: 40px;
+            display: block;
+        }
+
+        .m-dots {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 2px;
+            height: 14px;
+        }
+
+        .m-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--azul);
+        }
+
+        .m-bar {
+            width: 65px;
+            height: 14px;
+            background: var(--azul);
+            border-radius: 6px;
+        }
+
+        .op-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            gap: 15px;
+            align-items: end;
+            margin-top: 15px;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .op-sym {
+            font-size: 3rem;
+            color: var(--rojo);
+            font-weight: 800;
+            text-align: center;
+            line-height: 90px;
+        }
+
+        /* Juegos CSS */
+        .opt-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 12px 0;
+            width: 100%;
+        }
+
+        .opt-btn {
+            background: var(--white);
+            border: 2px solid var(--azul);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: .95rem;
+            font-weight: 600;
+            color: var(--azul);
+            cursor: pointer;
+            transition: all .2s;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .opt-btn:hover {
+            background: rgba(36, 75, 90, .06);
+            transform: scale(1.02);
+        }
+
+        .opt-btn.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .opt-btn.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .feedback {
+            min-height: 24px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .feedback.ok {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .feedback.err {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .build-ui {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+            background: var(--white);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .build-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--azul);
+            padding: 15px;
+            border-radius: 10px;
+            background: var(--bg);
+        }
+
+        .b-ctrls {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .b-btn {
+            background: var(--amarillo);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .b-btn:hover {
+            background: var(--naranja);
+            color: white;
+        }
+
+        .b-btn.danger {
+            background: var(--rojo);
+            color: white;
+        }
+
+        .portada-maya {
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <button class="nav-btn" id="prev" onclick="go(-1)">‹</button>
+        <main id="slides">
+
+            <!-- S1: PORTADA -->
+            <div class="slide portada active">
+                <div class="portada-maya" id="bgMaya"></div>
+                <div class="center" style="position:relative;z-index:2">
+                    <p style="font-size:1rem;font-weight:600;color:var(--naranja);letter-spacing:1px">MATEMÁTICA •
+                        SEGUNDO BÁSICO • LECCIÓN 22</p>
+                    <h1 style="font-size:3rem;margin:12px 0;line-height:1.2;color:var(--azul);">🏛️ Sistema Vigesimal
+                        Maya</h1>
+                    <p
+                        style="font-size:1.3rem;color:#444;max-width:650px;margin:20px auto;font-weight:600;text-align:center;padding:20px;background:var(--white);border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.1)">
+                        “Un avanzado sistema numérico de la antigüedad, fundamentado en la base 20.”</p>
+                </div>
+            </div>
+
+            <!-- S2: OBJETIVOS -->
+            <div class="slide">
+                <h1>🎯 Objetivos de Aprendizaje</h1>
+                <div class="center">
+                    <div style="display:flex;flex-direction:column;gap:12px;width:85%;margin-top:15px">
+                        <div class="step-box">
+                            <p style="margin:4px 0;font-size:1.1rem">✔️ <strong>Comprender</strong> la estructura
+                                vertical lógica del sistema vigesimal.</p>
+                        </div>
+                        <div class="step-box" style="border-left-color:var(--naranja)">
+                            <p style="margin:4px 0;font-size:1.1rem">✔️ <strong>Reconocer</strong> y aplicar los 3
+                                símbolos mayas fundamentales.</p>
+                        </div>
+                        <div class="step-box" style="border-left-color:var(--rojo)">
+                            <p style="margin:4px 0;font-size:1.1rem">✔️ <strong>Representar e interpretar</strong>
+                                números decimales a maya y viceversa.</p>
+                        </div>
+                        <div class="step-box" style="border-left-color:var(--amarillo)">
+                            <p style="margin:4px 0;font-size:1.1rem">✔️ <strong>Realizar operaciones</strong>
+                                matemáticas básicas sobre numeración maya.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S3: ACTIVACIÓN -->
+            <div class="slide">
+                <h1>Activación de conocimientos</h1>
+                <div class="center">
+                    <div
+                        style="background:var(--white); border-left:5px solid var(--naranja); padding:20px; border-radius:10px; width:85%; margin-top:20px;">
+                        <h3 style="color:var(--azul); font-size:1.4rem; margin-bottom:15px;">Antes de viajar al pasado,
+                            piensa:</h3>
+                        <ul style="font-size:1.25rem;padding-left:30px; line-height: 1.8; color:#333;">
+                            <li>¿Sabías que los mayas usaban <strong>base 20</strong> porque muy probablemente contaban
+                                no solo con los dedos de las manos, sino también de los pies? 🦶🖐️</li>
+                            <li style="margin-top:15px;">Si borraran nuestros dígitos arábigos (0 al 9)... ¿Cómo
+                                crearías tú un sistema numérico inmenso usando <strong>solo rayas y puntitos</strong>?
+                                🤔</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S4: HISTORIA Y EL CERO -->
+            <div class="slide">
+                <h1>🏛️ El legado Maya</h1>
+                <div class="center">
+                    <div class="concepts-grid" style="grid-template-columns:1fr 1fr; width: 95%;">
+                        <div class="concept-card" style="border-top-color:var(--azul);">
+                            <h3 style="color:var(--azul)">Mesoamérica</h3>
+                            <p style="font-size:1.1rem;">La Civilización Maya desarrolló ciencias exactas, utilizando
+                                este sistema numérico principalmente para su avanzada <strong>astronomía y
+                                    calendarios</strong>.</p>
+                        </div>
+                        <div class="concept-card" style="border-top-color:var(--naranja)">
+                            <h3 style="color:var(--naranja)">El Poder del Cero</h3>
+                            <p style="font-size:1.1rem;">Fueron una de las primeras culturas en la historia de la
+                                humanidad en inventar el uso matemático del <strong>CERO</strong>, lo cual les permitía
+                                escribir cifras colosales.</p>
+                        </div>
+                    </div>
+                    <div class="step-box" style="width:95%; border-left-color:var(--rojo); margin-top:15px;">
+                        <p style="text-align:center; font-size:1.2rem; font-weight:bold; color:var(--rojo);">¡Con solo
+                            tres símbolos dominaron las matemáticas exactas de los astros!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S5: SISTEMA VIGESIMAL (TEORÍA VERTICAL) -->
+            <div class="slide">
+                <h1>El Sistema Vigesimal (Base 20)</h1>
+                <div class="center">
+                    <p style="font-size:1.15rem; width:95%; margin-bottom:15px;">A diferencia de nosotros (que
+                        escribimos de izquierda a derecha en base 10), los Mayas escribían <strong>de forma
+                            vertical</strong> y sus saltos de valor se multiplicaban por 20.</p>
+
+                    <div style="display:flex; width:95%; gap:20px; align-items:flex-end;">
+                        <!-- Graphical representation of levels -->
+                        <div style="display:flex; flex-direction:column; gap:10px; width:50%;">
+                            <div
+                                style="background:#e4eaf0; padding:15px; border-radius:8px; border:2px solid var(--azul); text-align:center;">
+                                <strong>Tercer Nivel</strong><br><span style="color:var(--azul); font-size:1.2rem;">×
+                                    400</span> (20²)
+                            </div>
+                            <div
+                                style="background:#e4eaf0; padding:15px; border-radius:8px; border:2px solid var(--naranja); text-align:center;">
+                                <strong>Segundo Nivel</strong><br><span
+                                    style="color:var(--naranja); font-size:1.2rem;">× 20</span> (20¹)
+                            </div>
+                            <div
+                                style="background:#e4eaf0; padding:15px; border-radius:8px; border:2px solid var(--rojo); text-align:center;">
+                                <strong>Primer Nivel</strong><br><span style="color:var(--rojo); font-size:1.2rem;">×
+                                    1</span> (20⁰)
+                            </div>
+                        </div>
+                        <div style="width:50%;">
+                            <div class="step-box" style="border-left-color:var(--amarillo);">
+                                <p style="font-weight:bold;">Regla de Lectura:</p>
+                                <p>Se empieza a llenar desde la base (el suelo) hacia arriba, tal como crece una planta
+                                    o se apilan las piedras de una pirámide.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S6: SIGNOS -->
+            <div class="slide">
+                <h1>Los 3 Símbolos Fundamentales</h1>
+                <div class="center">
+                    <div class="concepts-grid" style="grid-template-columns:1fr 1fr 1fr; width: 100%;">
+                        <div class="concept-card"
+                            style="border-top-color:var(--azul); display:flex; flex-direction:column; align-items:center;">
+                            <h3 style="color:var(--azul)">Punto</h3>
+                            <div style="margin:20px 0;">
+                                <div class="m-dot" style="width:25px; height:25px;"></div>
+                            </div>
+                            <p style="font-weight:bold; font-size:2rem; color:var(--azul);">Vale 1</p>
+                            <p style="text-align:center; font-size:.9rem; color:#666; margin-top:5px;">Máximo 4 por
+                                nivel</p>
+                        </div>
+                        <div class="concept-card"
+                            style="border-top-color:var(--naranja); display:flex; flex-direction:column; align-items:center;">
+                            <h3 style="color:var(--naranja)">Barra</h3>
+                            <div style="margin:20px 0;">
+                                <div class="m-bar" style="width:80px; height:20px; background:var(--naranja);"></div>
+                            </div>
+                            <p style="font-weight:bold; font-size:2rem; color:var(--naranja);">Vale 5</p>
+                            <p style="text-align:center; font-size:.9rem; color:#666; margin-top:5px;">Máximo 3 por
+                                nivel</p>
+                        </div>
+                        <div class="concept-card"
+                            style="border-top-color:var(--rojo); display:flex; flex-direction:column; align-items:center;">
+                            <h3 style="color:var(--rojo)">Concha</h3>
+                            <div style="margin:10px 0; width:50px; height:35px; color:var(--rojo);"
+                                id="icon-shell-example"></div>
+                            <p style="font-weight:bold; font-size:2rem; color:var(--rojo);">Vale 0</p>
+                            <p style="text-align:center; font-size:.9rem; color:#666; margin-top:5px;">Marca un nivel
+                                vacío</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S7: REPRESENTACION SIMPLE -->
+            <div class="slide">
+                <h1>Representación básica (Un Nivel)</h1>
+                <p style="text-align:center;">Cualquier número decimal entre el 1 y el 19 se construye únicamente en el
+                    <strong>Primer Nivel (Suelo)</strong>.
+                </p>
+                <div class="center">
+                    <div
+                        style="display:flex; justify-content:space-around; width:100%; align-items:center; margin-top:20px;">
+
+                        <div
+                            style="display:flex; flex-direction:column; align-items:center; background:var(--white); padding:20px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+                            <h3 style="color:var(--azul); margin-bottom:15px;">Número 7</h3>
+                            <div id="ex-7"></div>
+                            <p style="margin-top:15px; color:#666; font-weight:bold;">1 barra(5) + 2 puntos(2)</p>
+                        </div>
+
+                        <div
+                            style="display:flex; flex-direction:column; align-items:center; background:var(--white); padding:20px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+                            <h3 style="color:var(--naranja); margin-bottom:15px;">Número 13</h3>
+                            <div id="ex-13"></div>
+                            <p style="margin-top:15px; color:#666; font-weight:bold;">2 barras(10) + 3 puntos(3)</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- S8: NUMEROS MAYORES (33) -->
+            <div class="slide">
+                <h1>Cuando pasamos de 19...</h1>
+                <div class="center">
+                    <p style="font-size:1.15rem; width:95%;">Si necesitas expresar <strong>20 o más</strong>, abres un
+                        bloque encima (el "Segundo Nivel"). Cada punto allí arriba vale 20.</p>
+
+                    <div
+                        style="background:var(--white); padding:20px; border-radius:10px; border-left:5px solid var(--azul); width:95%; margin-top:15px; display:flex; align-items:center; justify-content:center; gap:60px;">
+                        <div>
+                            <h3 style="color:var(--azul);">Ejemplo: Número 33</h3>
+                            <div class="math-expr" style="text-align:left;">33 = (1 × 20) + 13</div>
+                            <ul style="font-size:1.1rem; padding-left:20px; line-height:2; margin-top:10px;">
+                                <li><strong>Arriba:</strong> 1 punto <span style="color:var(--naranja);">(1 × 20 =
+                                        20)</span></li>
+                                <li><strong>Abajo:</strong> 13 en símbolos <span style="color:var(--rojo);">(13 × 1 =
+                                        13)</span></li>
+                            </ul>
+                        </div>
+                        <div id="ex-33" style="transform: scale(1.2); transform-origin:center; padding-right:10px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S9: CONVERSIÓN DEC A MAYA E1 -->
+            <div class="slide">
+                <h1>Conversión Decimal a Maya</h1>
+                <div class="center">
+                    <div class="step-box" style="width:95%">
+                        <p style="font-size:1.1rem;margin:0;">Para armarlo mentalmente: divídelo entre 5. Cada 5 enteros
+                            es una barra, y lo que sobra (residuo) son los puntos.</p>
+                    </div>
+
+                    <h3 style="color:var(--azul); margin-top:20px;">Ejemplo Fácil: Convertir <span
+                            style="font-size:2rem; color:var(--naranja);">16</span></h3>
+
+                    <div
+                        style="display:flex; justify-content:center; align-items:center; gap:40px; margin-top:20px; width:100%;">
+                        <div class="math-expr" style="padding: 15px 25px; min-width: 320px;">
+                            <div
+                                style="display: grid; grid-template-columns: auto auto auto; gap: 15px; align-items: center; justify-content: start; font-size:1.6rem;">
+                                <div style="display:flex; flex-direction:column; text-align:center;">
+                                    <span
+                                        style="border-bottom: 3px solid var(--azul); padding: 0 15px; line-height: 1.1;">16</span>
+                                    <span style="padding: 0 15px; line-height: 1.2;">5</span>
+                                </div>
+                                <span style="font-size: 2rem; color: #444;">=</span>
+                                <span style="color:var(--azul);">3 barras</span>
+
+                                <span style="text-align: right; color:#666; font-size:1.4rem;">Sobra</span>
+                                <span style="font-size: 2rem; color: #444;">=</span>
+                                <span style="color:var(--naranja);">1 punto</span>
+                            </div>
+                        </div>
+                        <span style="font-size:3rem;">👉</span>
+                        <div id="ex-16" style="transform: scale(1.3); transform-origin:center;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S10: CONVERSIÓN DEC A MAYA E2 -->
+            <div class="slide">
+                <h1>Conversión Números Grandes</h1>
+                <div class="center">
+                    <div class="step-box" style="width:95%">
+                        <p style="font-size:1.1rem;margin:0;">Si es mayor a 19, primero divide el número entre 20 para
+                            ver cuántas unidades "suben" al Nivel 2. El residuo se queda en el Nivel 1.</p>
+                    </div>
+
+                    <h3 style="color:var(--azul); margin-top:15px;">Convertir <span
+                            style="font-size:2rem; color:var(--rojo);">46</span></h3>
+
+                    <div
+                        style="display:flex; justify-content:center; align-items:center; gap:50px; margin-top:15px; width:100%;">
+
+                        <div style="display:flex; flex-direction:column; gap:15px; width:50%;">
+                            <div
+                                style="background:white; padding:15px; border-radius:10px; box-shadow:0 3px 10px rgba(0,0,0,0.05); border-left:4px solid var(--naranja);">
+                                <p style="color:var(--naranja); font-weight:bold; font-size:1.1rem;">Paso 1: Nivel 2</p>
+                                <div class="math-expr"
+                                    style="display:flex; justify-content:center; align-items:center; gap:15px; font-size:1.4rem; margin:10px 0;">
+                                    <div style="display:flex; flex-direction:column; text-align:center;">
+                                        <span
+                                            style="border-bottom: 3px solid var(--azul); padding: 0 10px; line-height: 1.1;">46</span>
+                                        <span style="padding: 0 10px; line-height: 1.2;">20</span>
+                                    </div>
+                                    <span>= 2</span>
+                                </div>
+                                <p style="font-size:1rem; color:#666; margin:0;">Colocamos el <strong>(2)</strong>
+                                    arriba.</p>
+                            </div>
+
+                            <div
+                                style="background:white; padding:15px; border-radius:10px; box-shadow:0 3px 10px rgba(0,0,0,0.05); border-left:4px solid var(--azul);">
+                                <p style="color:var(--azul); font-weight:bold; font-size:1.1rem;">Paso 2: Nivel 1
+                                    (Suelo)</p>
+                                <div class="math-expr" style="text-align:center; font-size:1.3rem; margin:10px 0;">
+                                    Residuo = 6</div>
+                                <p style="font-size:1rem; color:#666; margin:0;">Colocamos el <strong>(6)</strong>
+                                    abajo.</p>
+                            </div>
+                        </div>
+
+                        <div id="ex-46" style="transform:scale(1.3); transform-origin:center;"></div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- S11: IDEA CLAVE PARA OPERAR -->
+            <div class="slide">
+                <h1>Operaciones en Sistema Maya</h1>
+                <div class="center">
+                    <h1 style="color:var(--naranja); font-size: 2rem;">¡IDEA CLAVE! 💡</h1>
+                    <div
+                        style="background:var(--white); padding:25px; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,0.08); width:85%; border: 3px solid var(--naranja);">
+                        <p style="font-size:1.4rem; color:var(--azul); font-weight:bold; text-align:center;">El truco
+                            infalible para resolver cualquier operación maya es:</p>
+                        <ol
+                            style="font-size:1.3rem; padding-left:40px; line-height:2.2; margin-top:20px; font-weight:600;">
+                            <li><span style="color:var(--rojo);">Traducir</span> los mayas a sistema Decimal.</li>
+                            <li><span style="color:var(--azul);">Resolver</span> la operación de forma normal.</li>
+                            <li><span style="color:var(--naranja);">Convertir</span> el resultado de regreso a Maya.
+                            </li>
+                        </ol>
+                    </div>
+                    <p style="font-size:1.2rem; color:#666; margin-top:20px; font-weight:bold;">¡Vamos a ver ejemplos!
+                    </p>
+                </div>
+            </div>
+
+            <!-- S12: SUMA -->
+            <div class="slide">
+                <h1>🟠 SUMA MAYA</h1>
+                <div class="center">
+                    <p style="font-size:1.2rem; font-weight:bold; margin-bottom:10px;">Sumemos visualmente:</p>
+                    <div class="op-grid">
+                        <div id="sm-num1"></div>
+                        <div class="op-sym">+</div>
+                        <div id="sm-num2"></div>
+                        <div class="op-sym">=</div>
+                        <div id="sm-res"></div>
+                    </div>
+
+                    <div
+                        style="display:flex; justify-content:center; align-items:center; gap:30px; margin-top:20px; width:100%;">
+                        <div class="math-expr" style="background:var(--white); width:150px;"><span
+                                style="color:var(--azul);">16</span></div>
+                        <div class="op-sym">+</div>
+                        <div class="math-expr" style="background:var(--white); width:150px;"><span
+                                style="color:var(--azul);">33</span></div>
+                        <div class="op-sym">=</div>
+                        <div class="math-expr" style="background:var(--white); width:150px;"><span
+                                style="color:var(--naranja);">49</span></div>
+                    </div>
+                    <p style="margin-top:15px; color:#666;">(El Resultado 49 convertido es: Arriba 2 [40], abajo 9).</p>
+                </div>
+            </div>
+
+            <!-- S13: RESTA -->
+            <div class="slide">
+                <h1>🟠 RESTA MAYA</h1>
+                <div class="center">
+                    <p style="font-size:1.2rem; font-weight:bold; margin-bottom:10px;">Restemos visualmente:</p>
+                    <div class="op-grid">
+                        <div id="rs-num1"></div>
+                        <div class="op-sym" style="color:var(--azul);">−</div>
+                        <div id="rs-num2"></div>
+                        <div class="op-sym" style="color:var(--azul);">=</div>
+                        <div id="rs-res"></div>
+                    </div>
+
+                    <div
+                        style="display:flex; justify-content:center; align-items:center; gap:30px; margin-top:20px; width:100%;">
+                        <div class="math-expr" style="background:var(--white); width:150px;"><span
+                                style="color:var(--rojo);">45</span></div>
+                        <div class="op-sym" style="color:var(--azul);">−</div>
+                        <div class="math-expr" style="background:var(--white); width:150px;"><span
+                                style="color:var(--rojo);">18</span></div>
+                        <div class="op-sym" style="color:var(--azul);">=</div>
+                        <div class="math-expr" style="background:var(--white); width:150px;"><span
+                                style="color:var(--naranja);">27</span></div>
+                    </div>
+                    <p style="margin-top:15px; color:#666;">(El Resultado 27 convertido es: Arriba 1 [20], abajo 7).</p>
+                </div>
+            </div>
+
+            <!-- S14: MULTIPLICACION -->
+            <div class="slide">
+                <h1>🟠 MULTIPLICACIÓN MAYA</h1>
+                <div class="center">
+                    <div class="op-grid">
+                        <div id="mu-num1"></div>
+                        <div class="op-sym" style="color:var(--amarillo);">×</div>
+                        <div id="mu-num2"></div>
+                        <div class="op-sym" style="color:var(--amarillo);">=</div>
+                        <div id="mu-res"></div>
+                    </div>
+
+                    <div
+                        style="display:flex; justify-content:center; align-items:center; gap:30px; margin-top:20px; width:100%;">
+                        <div class="math-expr" style="background:var(--white); width:150px;"><span
+                                style="color:var(--azul);">12</span></div>
+                        <div class="op-sym" style="color:var(--amarillo);">×</div>
+                        <div class="math-expr" style="background:var(--white); width:150px;"><span
+                                style="color:var(--azul);">3</span></div>
+                        <div class="op-sym" style="color:var(--amarillo);">=</div>
+                        <div class="math-expr" style="background:var(--white); width:150px;"><span
+                                style="color:var(--naranja);">36</span></div>
+                    </div>
+                    <p style="margin-top:15px; color:#666;">(Arriba 1 [20], abajo 16).</p>
+                </div>
+            </div>
+
+            <!-- S15: DIVISION -->
+            <div class="slide">
+                <h1>🟠 DIVISIÓN MAYA</h1>
+                <div class="center">
+                    <div class="op-grid">
+                        <div id="dv-num1"></div>
+                        <div class="op-sym" style="color:var(--naranja);">÷</div>
+                        <div id="dv-num2"></div>
+                        <div class="op-sym" style="color:var(--naranja);">=</div>
+                        <div id="dv-res"></div>
+                    </div>
+
+                    <div
+                        style="display:flex; justify-content:center; align-items:center; gap:30px; margin-top:20px; width:100%;">
+                        <div class="math-expr" style="background:var(--white); width:150px;"><span
+                                style="color:var(--azul);">40</span></div>
+                        <div class="op-sym" style="color:var(--naranja);">÷</div>
+                        <div class="math-expr" style="background:var(--white); width:150px;"><span
+                                style="color:var(--azul);">2</span></div>
+                        <div class="op-sym" style="color:var(--naranja);">=</div>
+                        <div class="math-expr" style="background:var(--white); width:150px;"><span
+                                style="color:var(--rojo);">20</span></div>
+                    </div>
+                    <p style="margin-top:15px; color:#666; font-weight:bold;">Para escribir 20 en maya: <br>Nivel 2 es
+                        un punto(1x20), Nivel 1 es Concha (0).</p>
+                </div>
+            </div>
+
+            <!-- S16: ACTIVIDAD TEORICA -->
+            <div class="slide">
+                <h1>🎯 Actividad de Comprensión</h1>
+                <p style="text-align:center;font-size:1rem">Aplica el conocimiento resolviendo las matemáticas (traduce
+                    primero):</p>
+                <div id="quizArea" style="max-width:650px;margin:15px auto 0; width:100%;">
+                    <!-- Se inyecta UI del Quiz aquí vía JS -->
+                </div>
+            </div>
+
+            <!-- S17: JUEGO 1 -->
+            <div class="slide">
+                <h1>🎮 Juego 1: Construye el número</h1>
+                <p style="text-align:center;font-size:1.1rem; color: #444;">Escribe el numeral Maya usando los botones.
+                </p>
+                <div class="center">
+                    <h2 style="font-size:1.8rem;">Objetivo: <span id="jg1-target"
+                            style="color:var(--naranja); font-size:2.5rem;"></span></h2>
+                    <div class="build-ui">
+                        <div class="build-col">
+                            <h3 style="color:var(--azul);">Nivel 2 (x20)</h3>
+                            <div id="jg1-l2" style="min-height:50px; display:flex; align-items:center;"></div>
+                            <div class="b-ctrls">
+                                <button class="b-btn" onclick="addLvl(2, 1)">+ Punto</button>
+                                <button class="b-btn" onclick="addLvl(2, 5)">+ Barra</button>
+                            </div>
+                        </div>
+                        <div class="build-col">
+                            <h3 style="color:var(--azul);">Nivel 1 (x1)</h3>
+                            <div id="jg1-l1" style="min-height:50px; display:flex; align-items:center;"></div>
+                            <div class="b-ctrls">
+                                <button class="b-btn" onclick="addLvl(1, 1)">+ Punto</button>
+                                <button class="b-btn" onclick="addLvl(1, 5)">+ Barra</button>
+                                <button class="b-btn" onclick="addLvl(1, 0)" style="background:#555; color:white;">0
+                                    (Concha)</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="jg1-ctrls"
+                        style="display:flex; justify-content:center; gap:20px; width:100%; margin-top:15px; flex-wrap: wrap;">
+                        <button class="b-btn danger" onclick="clearJg1()">Limpiar Todo</button>
+                        <button class="btn-i" onclick="checkJg1()">Validar ✔️</button>
+                        <button class="btn-i" onclick="nextJg1Btn()" id="jg1-next"
+                            style="display:none; background:var(--naranja);">Siguiente Nivel →</button>
+                    </div>
+                    <button class="btn-i" onclick="restartJg1()" id="jg1-restart"
+                        style="display:none; background:var(--naranja); margin-top: 15px;">🔁 Jugar de Nuevo</button>
+                    <div id="jg1-fb" class="feedback" style="min-width:300px; font-size:1.1rem; margin-top:10px;"></div>
+                </div>
+            </div>
+
+            <!-- S18: JUEGO 2 -->
+            <div class="slide">
+                <h1>🎮 Juego 2: Operación Maya</h1>
+                <p style="text-align:center;font-size:1.1rem; color: #444;">Dada la expresión en decimal, selecciona el
+                    resultado en Maya.</p>
+                <div class="center">
+                    <div class="math-expr" style="font-size:2.5rem; color:var(--rojo);" id="jg2-op"></div>
+                    <div class="opt-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr; margin-top:20px;"
+                        id="jg2-opts"></div>
+                    <div id="jg2-fb" class="feedback" style="width:100%;"></div>
+                    <button class="btn-i" onclick="nextJg2()" id="jg2-next"
+                        style="display:none; margin-top:15px;">Siguiente Nivel →</button>
+                </div>
+            </div>
+
+            <!-- S19: JUEGO 3 -->
+            <div class="slide">
+                <h1>🎮 Juego 3: Detecta el error</h1>
+                <p style="text-align:center;font-size:1.1rem; color: #444;">Una de estas representaciones está rompiendo
+                    las reglas matemáticas Mayas. ¿Cuál es?</p>
+                <div class="center">
+                    <div class="opt-grid" style="grid-template-columns: 1fr 1fr 1fr; margin-top:10px;" id="jg3-opts">
+                    </div>
+                    <div id="jg3-fb" class="feedback" style="width:100%; font-size:1.2rem;"></div>
+                    <button class="btn-i" onclick="nextJg3()" id="jg3-next"
+                        style="display:none; margin-top:15px;">Siguiente Caso →</button>
+                </div>
+            </div>
+
+            <!-- S20: METACOGNICIÓN -->
+            <div class="slide">
+                <h1>🧠 Hora de Reflexionar</h1>
+                <div class="center" style="justify-content:center;">
+                    <div
+                        style="background:var(--white); padding:40px; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,0.08); max-width:700px; text-align:center; border-top:8px solid var(--amarillo);">
+                        <p style="font-weight:bold; font-size:1.6rem; color:var(--azul); margin-bottom:20px;">Pregunta
+                            de Metacognición:</p>
+                        <p style="color:#444; font-size:1.3rem; line-height: 1.6;">¿Qué concepto te fue más útil hoy:
+                            aprender las reglas
+                            visuales o transformar a decimal para sumar o restar con seguridad?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S21: DESPEDIDA -->
+            <div class="slide">
+                <div class="center" style="justify-content:center; text-align:center;">
+                    <div style="font-size:5rem; margin-bottom:20px;">🏛️</div>
+                    <h1 style="font-size:3.5rem; color:var(--naranja);">¡Sistema Dominado!</h1>
+                    <p style="font-size:1.6rem; color:#444; max-width:700px; margin: 25px auto; line-height:1.5;">
+                        "Si pudiste entender un sistema numérico inventado hace miles de años, ¡tu cerebro matemático no
+                        tiene límites!"
+                    </p>
+                    <div
+                        style="margin-top:40px; font-weight:900; font-size:2.2rem; color:var(--azul); text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">
+                        COLEGIO ESCOLARIS ¡SIGUE ADELANTE!
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        <button class="nav-btn" id="next" onclick="go(1)">›</button>
+    </div>
+
+    <script>
+        // --- NAVEGACIÓN ---
+        let cur = 0;
+        const slides = document.querySelectorAll('.slide');
+        const pBtn = document.getElementById('prev');
+        const nBtn = document.getElementById('next');
+
+        function updateNav() {
+            slides.forEach((s, i) => {
+                s.style.display = 'none';
+                if (i === cur) {
+                    s.style.display = 'flex';
+                    s.classList.add('active');
+                } else {
+                    s.classList.remove('active');
+                }
+            });
+            pBtn.disabled = cur === 0;
+            nBtn.disabled = cur === slides.length - 1;
+        }
+
+        function go(dir) {
+            cur += dir;
+            if (cur < 0) cur = 0;
+            if (cur >= slides.length) cur = slides.length - 1;
+            updateNav();
+        }
+        updateNav();
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(-1);
+        });
+
+        // --- SISTEMA MAYA LOGIC ---
+        const zeroSVG = `<svg viewBox="0 0 100 60" class="svg-cero"><ellipse cx="50" cy="30" rx="42" ry="24" fill="none" stroke="currentColor" stroke-width="4" /><path d="M25 35 C 40 18, 60 18, 75 35" fill="none" stroke="currentColor" stroke-width="3" /><line x1="38" y1="28" x2="38" y2="12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="23" x2="50" y2="6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="62" y1="28" x2="62" y2="12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M32 45 C 45 52, 55 52, 68 45" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+        function renderMayaSymbolDirect(val) {
+            if (val === 0) return `<div class="m-lvl" data-val="0">${zeroSVG}</div>`;
+            if (val < 0 || val > 19) return '';
+            let bars = Math.floor(val / 5);
+            let dots = val % 5;
+            let html = '';
+            if (dots > 0) html += '<div class="m-dots">' + '<div class="m-dot"></div>'.repeat(dots) + '</div>';
+            html += '<div class="m-bar"></div>'.repeat(bars);
+            return `<div class="m-lvl">${html}</div>`;
+        }
+
+        function renderMayaNum(num) {
+            if (num === 0) return `<div class="m-num">${renderMayaSymbolDirect(0)}</div>`;
+            let levels = [];
+            let n = num;
+            while (n > 0) {
+                levels.push(n % 20);
+                n = Math.floor(n / 20);
+            }
+            // Reverse because HTML will use flex-direction column-reverse to stack from bottom to top
+            let html = '<div class="m-num">';
+            for (let i = 0; i < levels.length; i++) {
+                html += renderMayaSymbolDirect(levels[i]);
+            }
+            html += '</div>';
+            return html;
+        }
+
+        // Init Static Examples
+        document.getElementById('icon-shell-example').innerHTML = zeroSVG;
+        document.getElementById('ex-7').innerHTML = renderMayaNum(7);
+        document.getElementById('ex-13').innerHTML = renderMayaNum(13);
+        document.getElementById('ex-33').innerHTML = renderMayaNum(33);
+        document.getElementById('ex-16').innerHTML = renderMayaNum(16);
+        document.getElementById('ex-46').innerHTML = renderMayaNum(46);
+
+        // Init Math Examples
+        document.getElementById('sm-num1').innerHTML = renderMayaNum(16);
+        document.getElementById('sm-num2').innerHTML = renderMayaNum(33);
+        document.getElementById('sm-res').innerHTML = renderMayaNum(49);
+
+        document.getElementById('rs-num1').innerHTML = renderMayaNum(45);
+        document.getElementById('rs-num2').innerHTML = renderMayaNum(18);
+        document.getElementById('rs-res').innerHTML = renderMayaNum(27);
+
+        document.getElementById('mu-num1').innerHTML = renderMayaNum(12);
+        document.getElementById('mu-num2').innerHTML = renderMayaNum(3);
+        document.getElementById('mu-res').innerHTML = renderMayaNum(36);
+
+        document.getElementById('dv-num1').innerHTML = renderMayaNum(40);
+        document.getElementById('dv-num2').innerHTML = renderMayaNum(2);
+        document.getElementById('dv-res').innerHTML = renderMayaNum(20);
+
+        // Background Decor
+        let bg = document.getElementById('bgMaya');
+        for (let i = 0; i < 15; i++) {
+            let n = Math.floor(Math.random() * 400);
+            bg.innerHTML += `<div style="transform:scale(0.6); opacity:${Math.random() * 0.5 + 0.1}">${renderMayaNum(n)}</div>`;
+        }
+
+        // --- QUIZ GAME ---
+        const quizData = [
+            { q: "Suma Maya: 16 + 14", ops: [20, 30, 40, 50], ans: 30 },
+            { q: "Resta Maya: 45 − 18", ops: [27, 25, 35, 17], ans: 27 },
+            { q: "Multiplicación: 12 × 3", ops: [36, 24, 46, 32], ans: 36 },
+            { q: "División: 60 ÷ 3", ops: [15, 30, 20, 10], ans: 20 }
+        ];
+        let qIdx = 0;
+        function loadQuiz() {
+            if (qIdx >= quizData.length) {
+                document.getElementById('quizArea').innerHTML = `<h2 style="text-align:center;color:var(--naranja);font-size:2rem;">🎉 ¡Quiz Completado!</h2>`;
+                return;
+            }
+            let data = quizData[qIdx];
+            let mathHTML = `<div class="math-expr" style="display:flex; justify-content:center; align-items:center; gap:20px; font-size:2rem; padding:20px;">
+                ${renderMayaNum(parseInt(data.q.split(':')[1].split(' ')[1]))} 
+                <span style="color:var(--naranja);">${data.q.split(':')[1].split(' ')[2]}</span> 
+                ${renderMayaNum(parseInt(data.q.split(':')[1].split(' ')[3]))}
+            </div>`;
+
+            let html = `<h3>${data.q.split(':')[0]}</h3>` + mathHTML + `<div class="opt-grid">`;
+            data.ops.forEach(op => {
+                html += `<button class="opt-btn" onclick="checkQuiz(${op}, ${data.ans}, this)">` + renderMayaNum(op) + `</button>`;
+            });
+            html += `</div><div id="quizFb" class="feedback"></div><button class="btn-i" id="quizNext" onclick="nextQuiz()" style="display:none; margin:15px auto 0;">Siguiente →</button>`;
+            document.getElementById('quizArea').innerHTML = html;
+        }
+        function checkQuiz(sel, ans, btn) {
+            let fb = document.getElementById('quizFb');
+            if (sel === ans) {
+                btn.classList.add('correct');
+                fb.className = "feedback ok"; fb.innerText = "¡Excelente! " + ans + " es la respuesta.";
+                document.getElementById('quizNext').style.display = "block";
+                document.querySelectorAll('#quizArea .opt-btn').forEach(b => b.disabled = true);
+            } else {
+                btn.classList.add('wrong');
+                fb.className = "feedback err"; fb.innerText = "Error. ¡Convierte los números mayas a decimal y resuelve la matemática primero!";
+            }
+        }
+        function nextQuiz() { qIdx++; loadQuiz(); }
+        loadQuiz();
+
+        // --- JUEGO 1: CONSTRUYE (Builder) ---
+        let jg1Targets = [7, 18, 25, 40];
+        let jg1TargetIdx = 0;
+        let jg1Target = 0, currentL1 = 0, currentL2 = 0;
+        let lvlsHasShell = { 1: false, 2: false };
+
+        function nextJg1Btn() {
+            jg1TargetIdx++;
+            if (jg1TargetIdx >= jg1Targets.length) {
+                document.getElementById('jg1-target').innerText = "¡Completado!";
+                document.querySelector('.build-ui').style.display = 'none';
+                document.getElementById('jg1-next').style.display = 'none';
+                document.getElementById('jg1-ctrls').style.display = 'none';
+                document.getElementById('jg1-restart').style.display = 'block';
+                return;
+            }
+            nextJg1();
+        }
+
+        function restartJg1() {
+            jg1TargetIdx = 0;
+            document.querySelector('.build-ui').style.display = 'flex';
+            document.getElementById('jg1-ctrls').style.display = 'flex';
+            document.getElementById('jg1-restart').style.display = 'none';
+            nextJg1();
+        }
+
+        function nextJg1() {
+            jg1Target = jg1Targets[jg1TargetIdx];
+            document.getElementById('jg1-target').innerText = jg1Target;
+            if (document.getElementById('jg1-next')) document.getElementById('jg1-next').style.display = "none";
+            clearJg1();
+        }
+        function clearJg1() {
+            currentL1 = 0; currentL2 = 0;
+            lvlsHasShell = { 1: false, 2: false };
+            updBuildUI();
+            let fb = document.getElementById('jg1-fb');
+            fb.className = "feedback"; fb.innerText = "";
+        }
+        function addLvl(lvl, val) {
+            if (val === 0) {
+                if (lvl === 1) { currentL1 = 0; lvlsHasShell[1] = true; }
+                if (lvl === 2) { currentL2 = 0; lvlsHasShell[2] = true; }
+            } else {
+                if (lvl === 1) {
+                    lvlsHasShell[1] = false;
+                    let bars = Math.floor(currentL1 / 5); let dots = currentL1 % 5;
+                    if (val === 1 && dots >= 4) return alert("Máximo 4 puntos permitidos.");
+                    if (val === 5 && bars >= 3) return alert("Máximo 3 barras permitidas.");
+                    currentL1 += val;
+                }
+                if (lvl === 2) {
+                    lvlsHasShell[2] = false;
+                    let bars = Math.floor(currentL2 / 5); let dots = currentL2 % 5;
+                    if (val === 1 && dots >= 4) return alert("Máximo 4 puntos.");
+                    if (val === 5 && bars >= 3) return alert("Máximo 3 barras.");
+                    currentL2 += val;
+                }
+            }
+            updBuildUI();
+        }
+        function updBuildUI() {
+            let h1 = lvlsHasShell[1] ? zeroSVG : renderMayaSymbolDirect(currentL1);
+            let h2 = lvlsHasShell[2] ? zeroSVG : renderMayaSymbolDirect(currentL2);
+            document.getElementById('jg1-l1').innerHTML = h1;
+            document.getElementById('jg1-l2').innerHTML = h2;
+            document.getElementById('jg1-fb').className = "feedback";
+            document.getElementById('jg1-fb').innerText = "";
+        }
+        function checkJg1() {
+            let total = currentL1 + (currentL2 * 20);
+            let fb = document.getElementById('jg1-fb');
+            if (total === jg1Target && currentL1 >= 0 && currentL2 >= 0) {
+                fb.className = "feedback ok"; fb.innerText = "¡Construcción Perfecta!";
+                if (document.getElementById('jg1-next')) document.getElementById('jg1-next').style.display = "block";
+            } else {
+                fb.className = "feedback err"; fb.innerText = "Actualmente sumas: " + total + " (Nivel2x20 + Nivel1x1). ¡Sigue intentando!";
+            }
+        }
+        nextJg1();
+
+        // --- JUEGO 2: OPERACION MATEMATICA ---
+        const jg2Data = [
+            { op: "10 + 15", ans: 25, f: [30, 20, 15] },
+            { op: "45 − 18", ans: 27, f: [35, 17, 28] },
+            { op: "12 × 3", ans: 36, f: [42, 22, 10] },
+            { op: "40 ÷ 2", ans: 20, f: [10, 30, 40] }
+        ];
+        let jg2Idx = 0;
+        function loadJg2() {
+            if (jg2Idx >= jg2Data.length) {
+                document.getElementById('jg2-op').innerText = "¡Completado!";
+                document.getElementById('jg2-opts').innerHTML = "";
+                document.getElementById('jg2-next').style.display = "none";
+                document.getElementById('jg2-fb').className = "feedback ok";
+                document.getElementById('jg2-fb').innerText = "¡Excelente trabajo!";
+                return;
+            }
+            let data = jg2Data[jg2Idx];
+            document.getElementById('jg2-op').innerText = data.op;
+            let opts = [...data.f, data.ans].sort(() => Math.random() - 0.5);
+            let html = '';
+            opts.forEach(opt => {
+                html += `<button class="opt-btn" onclick="checkJg2(${opt}, ${data.ans}, this)">${renderMayaNum(opt)}</button>`;
+            });
+            document.getElementById('jg2-opts').innerHTML = html;
+            document.getElementById('jg2-fb').className = "feedback"; document.getElementById('jg2-fb').innerText = "";
+            document.getElementById('jg2-next').style.display = "none";
+        }
+        function checkJg2(sel, ans, btn) {
+            let fb = document.getElementById('jg2-fb');
+            document.querySelectorAll('#jg2-opts .opt-btn').forEach(b => b.classList.remove('wrong', 'correct'));
+            if (sel === ans) {
+                btn.classList.add('correct'); fb.className = "feedback ok"; fb.innerText = "¡Correcto! Decimal " + ans;
+                document.getElementById('jg2-next').style.display = "block";
+            } else {
+                btn.classList.add('wrong'); fb.className = "feedback err"; fb.innerText = "Incorrecto. Recuerda, el resultado es " + ans + ".";
+            }
+        }
+        function nextJg2() { jg2Idx++; loadJg2(); }
+        loadJg2();
+
+        // --- JUEGO 3: DETECTAR ERROR ---
+        const jg3Data = [
+            {
+                ok: [renderMayaNum(8), renderMayaNum(12)],
+                err: `<div class="m-num"><div class="m-lvl"><div class="m-dots">` + `<div class="m-dot"></div>`.repeat(5) + `</div></div></div>`,
+                msg: "Una regla indica: Máximo 4 puntos por nivel. 5 puntos se escriben como 1 barra."
+            },
+            {
+                ok: [renderMayaNum(20), renderMayaNum(5)],
+                err: `<div class="m-num"><div class="m-lvl"><div class="m-bar"></div><div class="m-bar"></div><div class="m-bar"></div><div class="m-bar"></div></div></div>`,
+                msg: "Una regla indica: Máximo 3 barras por nivel. 4 barras son 20, debe pasar al Nivel 2."
+            },
+            {
+                ok: [renderMayaNum(19), renderMayaNum(14)],
+                err: `<div class="m-num"><div class="m-lvl"><div class="m-bar"></div><div class="m-bar"></div><div class="m-dots"><div class="m-dot"></div></div></div></div>`,
+                msg: "Una regla indica: Los puntos siempre se escriben ARRIBA de las barras en un mismo nivel."
+            },
+            {
+                ok: [renderMayaNum(40), renderMayaNum(33)],
+                err: `<div class="m-num"><div class="m-lvl">${zeroSVG}<div class="m-dots"><div class="m-dot"></div></div></div></div>`,
+                msg: "Una regla indica: El símbolo del cero significa que el nivel es CERO. No puede ir acompañado de puntos ni barras."
+            }
+        ];
+        let jg3Idx = 0;
+        function loadJg3() {
+            if (jg3Idx >= jg3Data.length) {
+                document.getElementById('jg3-opts').innerHTML = "";
+                document.getElementById('jg3-next').style.display = "none";
+                let fb = document.getElementById('jg3-fb');
+                fb.className = "feedback ok"; fb.innerText = "¡Excelente! Has dominado las reglas de escritura Maya.";
+                return;
+            }
+            let data = jg3Data[jg3Idx];
+            let opts = [
+                { html: data.ok[0], err: false },
+                { html: data.ok[1], err: false },
+                { html: data.err, err: true }
+            ].sort(() => Math.random() - 0.5);
+            let html = '';
+            opts.forEach(opt => {
+                html += `<button class="opt-btn" onclick="checkJg3(${opt.err}, '${data.msg}', this)">${opt.html}</button>`;
+            });
+            document.getElementById('jg3-opts').innerHTML = html;
+            document.getElementById('jg3-fb').className = "feedback"; document.getElementById('jg3-fb').innerText = "";
+            document.getElementById('jg3-next').style.display = "none";
+        }
+        function checkJg3(isErr, msg, btn) {
+            let fb = document.getElementById('jg3-fb');
+            if (isErr) {
+                btn.classList.add('correct'); fb.className = "feedback ok"; fb.innerText = "¡Correcto! " + msg;
+                document.getElementById('jg3-next').style.display = "block";
+            } else {
+                btn.classList.add('wrong'); fb.className = "feedback err"; fb.innerText = "Ese está bien escrito. Busca el que rompe la regla de puntos o barras.";
+            }
+        }
+        function nextJg3() { jg3Idx++; loadJg3(); }
+        loadJg3();
+
+    </script>
+</body>
+
+</html>
